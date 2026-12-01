@@ -4,6 +4,12 @@
   --text: #e5e7eb;
   --primary: #238636;
   --danger: #da3633;
+
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-card-bg: var(--card);
+  --bs-card-color: var(--text);
+  --bs-border-color: #333;
 }
 
 body {
@@ -13,10 +19,10 @@ body {
   color: var(--text);
 }
 
-main { 
-  max-width: 800px; 
-  margin: 0 auto; 
-  padding: 1rem; 
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
 }
 
 .navigation {
@@ -37,8 +43,15 @@ main {
   transition: all 0.2s;
 }
 
-.navigation a:hover { color: #fff; background: var(--card); }
-.navigation a.active { color: #fff; background: var(--primary); }
+.navigation a:hover {
+  color: #fff;
+  background: var(--card);
+}
+
+.navigation a.active {
+  color: #fff;
+  background: var(--primary);
+}
 
 .nav-right {
   margin-left: auto;
@@ -61,18 +74,76 @@ main {
   color: white;
 }
 
-.card, .car-list li {
-  background: var(--card);
-  padding: 1.5rem;
-  border-radius: 6px;
-  margin-bottom: 1rem;
+
+.card,
+.car-list li {
+  background-color: var(--card);
+  color: var(--text);
   border: 1px solid #333;
+  border-radius: 6px;
 }
 
-.card h2 { text-align: center; margin-top: 0; border-bottom: 1px solid #333; padding-bottom: 1rem; }
-.car-list { list-style: none; padding: 0; }
-.car-list li { display: flex; justify-content: space-between; align-items: center; }
-.car-actions { display: flex; gap: 0.5rem; }
+.car-list {
+  list-style: none;
+  padding: 0;
+}
+
+.car-list li {
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cars-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.car-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+
+.form-label,
+.form-check-label {
+  color: var(--text);
+}
+
+.form-control,
+.form-select {
+  background-color: #0d1117;
+  color: #fff;
+  border-color: #444;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #0d1117;
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(35, 134, 54, 0.25);
+}
+
+.form-control::file-selector-button {
+  background-color: #2d333b;
+  color: #fff;
+  border-color: #444;
+}
+
+.form-check-input {
+  background-color: #0d1117;
+  border-color: #666;
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
 
 .car-form {
   background: var(--card);
@@ -94,14 +165,33 @@ main {
   font-size: 0.9rem;
 }
 
-.car-form input {
-  background: #0d1117; 
+.car-form input,
+.form-group input {
+  background: #0d1117;
   color: #fff;
-  border: 1px solid #444; 
+  border: 1px solid #444;
   padding: 0.6rem;
-  border-radius: 4px; 
-  width: 100%; 
+  border-radius: 4px;
+  width: 100%;
   box-sizing: border-box;
+}
+
+.form-group,
+.form-actions {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-group label {
+  text-align: right;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
 }
 
 .error-message {
@@ -110,45 +200,42 @@ main {
   text-align: center;
 }
 
-form { display: flex; flex-direction: column; gap: 1rem; }
 
-.form-group, .form-actions {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  align-items: center;
-  gap: 1rem;
-}
-
-.form-group label { text-align: right; color: #aaa; font-size: 0.9rem; }
-
-.form-group input {
-  background: #0d1117; color: #fff;
-  border: 1px solid #444; padding: 0.5rem;
-  border-radius: 4px; width: 100%; box-sizing: border-box;
-}
-
-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
-
-button {
-  background: var(--primary); color: #fff;
-  border: none; padding: 0.5rem 1rem;
-  border-radius: 4px; cursor: pointer;
+button:not(.btn) {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
   transition: all 0.2s;
 }
 
-button:hover { background: #2ea043; }
+button:not(.btn):hover {
+  background: #2ea043;
+}
 
-button.danger { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
-button.danger:hover { background: var(--danger); color: #fff; }
+button.danger {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+button.danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
 
 .nav-button {
   background: transparent;
   border: 1px solid #444;
 }
+
 .nav-button:hover {
   background: var(--danger);
   border-color: var(--danger);
 }
+
 
 .cars-toolbar {
   display: flex;
@@ -156,11 +243,10 @@ button.danger:hover { background: var(--danger); color: #fff; }
   align-items: center;
   flex-wrap: wrap;
   margin-bottom: 20px;
-  min-width: 280px;
 }
 
-.cars-toolbar input[type='search'] {
-  background: #0d1117; 
+.cars-toolbar input[type="search"] {
+  background: #0d1117;
   color: #fff;
   padding: 9px;
   font: inherit;
@@ -180,4 +266,9 @@ button.danger:hover { background: var(--danger); color: #fff; }
 
 .active-favorite {
   background-color: #d97706;
+}
+
+.bg-light {
+  background-color: var(--card) !important;
+  color: #aaa;
 }
